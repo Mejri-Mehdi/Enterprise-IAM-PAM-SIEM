@@ -1,0 +1,7 @@
+employeeId,firstName,lastName,email,department,jobTitle,status
+E001,Alice,Martin,alice.martin@banking.tn,Finance,Financial Security Analyst,active
+E002,Bob,Chen,bob.chen@banking.tn,Finance,Analyst,inactive
+E003,Nadia,Haddad,nadia.haddad@banking.tn,Finance,Finance Officer,active
+E004,Sami,Khelifi,sami.khelifi@banking.tn,IT,SOC Analyst,inactive
+E005,Lina,BenAli,lina.benali@banking.tn,IT,Cloud Security Engineer,active
+E006,Mehdi,Mejri,mehdi.mejri@banking.tn,IT,CyberSecurity,active

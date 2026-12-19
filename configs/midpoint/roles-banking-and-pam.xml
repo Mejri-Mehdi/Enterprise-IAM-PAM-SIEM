@@ -1,0 +1,145 @@
+<objects xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+         xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3"
+         xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3">
+
+    <!-- Banking Department RBAC Roles (Conditioned on effectiveStatus == 'enabled') -->
+    <role oid="20000000-0000-0000-0000-000000000001">
+        <name>Role - IT</name>
+        <description>Banking IT Department Role -> AD Account + GRP_IT</description>
+        <inducement>
+            <construction>
+                <resourceRef oid="10000000-0000-0000-0000-000000000002" type="ResourceType"/>
+                <kind>account</kind>
+                <intent>default</intent>
+                <association>
+                    <ref>ri:group</ref>
+                    <outbound>
+                        <strength>strong</strength>
+                        <source><path>focus/activation/effectiveStatus</path></source>
+                        <expression>
+                            <associationTargetSearch>
+                                <filter>
+                                    <q:equal>
+                                        <q:path>attributes/ri:dn</q:path>
+                                        <q:value>CN=GRP_IT,OU=IT,DC=banking,DC=tn</q:value>
+                                    </q:equal>
+                                </filter>
+                                <searchStrategy>onResourceIfNeeded</searchStrategy>
+                            </associationTargetSearch>
+                        </expression>
+                        <condition><script><code>effectiveStatus == 'enabled'</code></script></condition>
+                    </outbound>
+                </association>
+            </construction>
+        </inducement>
+    </role>
+
+    <!-- PAM Administrator Role with Segregation of Duties (SoD) Exclusion vs PAM-Auditors -->
+    <role oid="20000000-0000-0000-0000-000000000011">
+        <name>Role - PAM-Admins</name>
+        <description>PAM Administrator Role -> AD PAM-Admins (SoD excluded from PAM-Auditors)</description>
+        <inducement>
+            <focusType>UserType</focusType>
+            <policyRule>
+                <name>SoD: PAM-Admins vs PAM-Auditors</name>
+                <policyConstraints>
+                    <exclusion>
+                        <targetRef oid="20000000-0000-0000-0000-000000000013" type="RoleType"/>
+                    </exclusion>
+                </policyConstraints>
+                <policyActions>
+                    <enforcement/>
+                </policyActions>
+            </policyRule>
+        </inducement>
+        <inducement>
+            <construction>
+                <resourceRef oid="10000000-0000-0000-0000-000000000002" type="ResourceType"/>
+                <kind>account</kind>
+                <intent>default</intent>
+                <association>
+                    <ref>ri:group</ref>
+                    <outbound>
+                        <strength>strong</strength>
+                        <source><path>activation/effectiveStatus</path></source>
+                        <expression>
+                            <associationTargetSearch>
+                                <filter>
+                                    <q:equal>
+                                        <q:path>attributes/ri:cn</q:path>
+                                        <q:value>PAM-Admins</q:value>
+                                    </q:equal>
+                                </filter>
+                                <searchStrategy>onResourceIfNeeded</searchStrategy>
+                            </associationTargetSearch>
+                        </expression>
+                        <condition><script><code>effectiveStatus == 'enabled'</code></script></condition>
+                    </outbound>
+                </association>
+            </construction>
+        </inducement>
+    </role>
+
+    <role oid="20000000-0000-0000-0000-000000000012">
+        <name>Role - PAM-Operators</name>
+        <description>PAM Operator Role -> AD PAM-Operators</description>
+        <inducement>
+            <construction>
+                <resourceRef oid="10000000-0000-0000-0000-000000000002" type="ResourceType"/>
+                <kind>account</kind>
+                <intent>default</intent>
+                <association>
+                    <ref>ri:group</ref>
+                    <outbound>
+                        <strength>strong</strength>
+                        <source><path>activation/effectiveStatus</path></source>
+                        <expression>
+                            <associationTargetSearch>
+                                <filter>
+                                    <q:equal>
+                                        <q:path>attributes/ri:cn</q:path>
+                                        <q:value>PAM-Operators</q:value>
+                                    </q:equal>
+                                </filter>
+                                <searchStrategy>onResourceIfNeeded</searchStrategy>
+                            </associationTargetSearch>
+                        </expression>
+                        <condition><script><code>effectiveStatus == 'enabled'</code></script></condition>
+                    </outbound>
+                </association>
+            </construction>
+        </inducement>
+    </role>
+
+    <role oid="20000000-0000-0000-0000-000000000013">
+        <name>Role - PAM-Auditors</name>
+        <description>PAM Auditor Role -> AD PAM-Auditors</description>
+        <inducement>
+            <construction>
+                <resourceRef oid="10000000-0000-0000-0000-000000000002" type="ResourceType"/>
+                <kind>account</kind>
+                <intent>default</intent>
+                <association>
+                    <ref>ri:group</ref>
+                    <outbound>
+                        <strength>strong</strength>
+                        <source><path>activation/effectiveStatus</path></source>
+                        <expression>
+                            <associationTargetSearch>
+                                <filter>
+                                    <q:equal>
+                                        <q:path>attributes/ri:cn</q:path>
+                                        <q:value>PAM-Auditors</q:value>
+                                    </q:equal>
+                                </filter>
+                                <searchStrategy>onResourceIfNeeded</searchStrategy>
+                            </associationTargetSearch>
+                        </expression>
+                        <condition><script><code>effectiveStatus == 'enabled'</code></script></condition>
+                    </outbound>
+                </association>
+            </construction>
+        </inducement>
+    </role>
+
+</objects>

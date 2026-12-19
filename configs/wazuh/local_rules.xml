@@ -1,0 +1,43 @@
+<group name="iam_pam,">
+  <!-- HashiCorp Vault JSON Audit Rules -->
+  <rule id="100100" level="3">
+    <decoded_as>json</decoded_as>
+    <field name="mount_point">\.+</field>
+    <description>Vault Audit Event: $(request.operation) on $(request.path)</description>
+  </rule>
+
+  <rule id="100102" level="10">
+    <if_sid>100100</if_sid>
+    <field name="response.error">permission denied</field>
+    <description>Vault PAM Alert: 403 Permission Denied on $(request.path)</description>
+  </rule>
+
+  <rule id="100103" level="6">
+    <if_sid>100100</if_sid>
+    <field name="request.path">^ad/</field>
+    <description>Vault AD Secrets Engine: $(request.operation) on $(request.path)</description>
+  </rule>
+
+  <rule id="100104" level="6">
+    <if_sid>100100</if_sid>
+    <field name="request.path">^ssh/sign/</field>
+    <description>Vault JIT SSH Certificate Signed: $(request.path)</description>
+  </rule>
+
+  <rule id="100105" level="12">
+    <if_sid>100100</if_sid>
+    <field name="request.path">generate-root</field>
+    <description>CRITICAL Vault Break-Glass (generate-root) Activity!</description>
+  </rule>
+
+  <!-- MidPoint IGA & Keycloak Events -->
+  <rule id="100110" level="5">
+    <match>User creation notification|liveSync|Add User|Modify User</match>
+    <description>MidPoint IGA Lifecycle Event Detected</description>
+  </rule>
+
+  <rule id="100120" level="6">
+    <match>LOGIN_ERROR|USER_DISABLED|INVALID_USER_CREDENTIALS</match>
+    <description>Keycloak SSO Authentication Failure / Disabled User</description>
+  </rule>
+</group>

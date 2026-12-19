@@ -1,0 +1,17 @@
+<!-- Custom Wazuh Agent <localfile> Collectors (v4.11.2, pinned with apt-mark hold) -->
+
+<!-- VAULT (Agent 007): Forward HMAC-SHA256 JSON Audit Log -->
+<ossec_config>
+  <localfile>
+    <log_format>json</log_format>
+    <location>/var/log/vault/audit.log</location>
+  </localfile>
+</ossec_config>
+
+<!-- MIDPOINT (Agent 006): Forward MidPoint JML Lifecycle Notifications -->
+<ossec_config>
+  <localfile>
+    <log_format>syslog</log_format>
+    <location>/home/mehdi-mejri/midpoint/data/notifications.txt</location>
+  </localfile>
+</ossec_config>

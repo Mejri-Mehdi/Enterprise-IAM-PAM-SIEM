@@ -1,0 +1,12 @@
+# Exclude report documents and sensitive lab artifacts
+*.pdf
+*.docx
+*.pem
+*.crt
+*.key
+*.jceks
+*init-keys*
+*.log
+.env
+.DS_Store
+Thumbs.db

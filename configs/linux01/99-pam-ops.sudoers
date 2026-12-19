@@ -1,0 +1,4 @@
+# /etc/sudoers.d/99-pam-ops
+# Note: On classic sudo (vs Ubuntu 26.04 sudo-rs), Defaults log_output + iolog_dir enables sudoreplay.
+ops-admin    ALL=(ALL) NOPASSWD: /usr/bin/systemctl status ssh, /usr/bin/journalctl -u ssh, /usr/bin/id
+ops-operator ALL=(ALL) NOPASSWD: /usr/bin/systemctl status ssh

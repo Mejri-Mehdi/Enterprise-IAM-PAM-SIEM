@@ -1,0 +1,24 @@
+<task xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+      oid="30000000-0000-0000-0000-000000000001">
+    <name>HR Banking CSV Live Sync (5s)</name>
+    <ownerRef oid="00000000-0000-0000-0000-000000000002" type="UserType"/>
+    <executionState>runnable</executionState>
+    <category>LiveSync</category>
+    <objectRef oid="10000000-0000-0000-0000-000000000001" type="ResourceType"/>
+    <recurrence>recurring</recurrence>
+    <binding>loose</binding>
+    <schedule>
+        <interval>5</interval>
+    </schedule>
+    <activity>
+        <work>
+            <liveSynchronization>
+                <resourceObjects>
+                    <resourceRef oid="10000000-0000-0000-0000-000000000001" type="ResourceType"/>
+                    <kind>account</kind>
+                    <intent>default</intent>
+                </resourceObjects>
+            </liveSynchronization>
+        </work>
+    </activity>
+</task>

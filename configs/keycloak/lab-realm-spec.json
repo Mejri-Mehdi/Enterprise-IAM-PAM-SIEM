@@ -1,0 +1,80 @@
+{
+  "realm": "lab-realm",
+  "displayName": "IAM Lab Realm",
+  "enabled": true,
+  "sslRequired": "external",
+  "defaultSignatureAlgorithm": "RS256",
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 28800,
+  "bruteForceProtected": true,
+  "failureFactor": 5,
+  "waitIncrementSeconds": 60,
+  "maxFailureWaitSeconds": 60,
+  "failureResetTimeSeconds": 43200,
+  "quickLoginCheckMilliSeconds": 1000,
+  "minimumQuickLoginWaitSeconds": 60,
+  "passwordPolicy": "length(12) and digits(1) and upperCase(1) and specialChars(1)",
+  "otpPolicyType": "totp",
+  "otpPolicyAlgorithm": "HmacSHA1",
+  "otpPolicyDigits": 6,
+  "otpPolicyPeriod": 30,
+  "userFederation": {
+    "name": "ad-banking",
+    "vendor": "ad",
+    "connectionUrl": "ldaps://dc01.banking.tn:636",
+    "useTruststoreSpi": "always",
+    "usersDn": "OU=Employees,DC=banking,DC=tn",
+    "bindDn": "CN=midpoint-svc,OU=ServiceAccounts,DC=banking,DC=tn",
+    "bindCredential": "${AD_BIND_PASSWORD}",
+    "usernameLDAPAttribute": "sAMAccountName",
+    "uuidLDAPAttribute": "objectGUID",
+    "editMode": "READ_ONLY",
+    "fullSyncPeriod": 5,
+    "changedSyncPeriod": 5,
+    "mappers": [
+      { "name": "department", "type": "user-attribute-ldap-mapper", "ldapAttribute": "department" },
+      { "name": "jobTitle",   "type": "user-attribute-ldap-mapper", "ldapAttribute": "title" },
+      {
+        "name": "ad-group-roles",
+        "type": "role-ldap-mapper",
+        "rolesDn": "DC=banking,DC=tn",
+        "rolesLdapFilter": "(|(cn=GRP_*)(cn=PAM-*))",
+        "strategy": "LOAD_ROLES_BY_MEMBER_ATTRIBUTE",
+        "mode": "READ_ONLY"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "banking-portal",
+      "name": "Core Banking Portal",
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "${BANKING_PORTAL_SECRET}",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true
+    },
+    {
+      "clientId": "vault",
+      "name": "HashiCorp Vault PAM",
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "${VAULT_OIDC_SECRET}",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": [
+        "https://vault.banking.tn:8200/ui/vault/auth/oidc/oidc/callback",
+        "http://localhost:8250/oidc/callback"
+      ],
+      "protocolMappers": [
+        {
+          "name": "groups",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "claimName": "groups",
+          "multivalued": true,
+          "includedIn": ["id_token", "access_token", "userinfo"]
+        }
+      ]
+    }
+  ]
+}

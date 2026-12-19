@@ -1,0 +1,11 @@
+services:
+  midpoint_data:
+    restart: unless-stopped
+  midpoint_server:
+    restart: unless-stopped
+    extra_hosts:
+      - "dc01.banking.tn:192.168.147.138"
+      - "dc01:192.168.147.138"
+    volumes:
+      - ./data:/opt/midpoint/var/data
+      - ./dc01-ldaps.pem:/opt/midpoint/var/dc01-ldaps.pem:ro

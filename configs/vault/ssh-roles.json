@@ -1,0 +1,24 @@
+{
+  "linux-admin": {
+    "algorithm_signer": "rsa-sha2-256",
+    "allow_user_certificates": true,
+    "allowed_users": "ops-admin",
+    "default_user": "ops-admin",
+    "allowed_extensions": "permit-pty,permit-port-forwarding",
+    "default_extensions": { "permit-pty": "" },
+    "key_type": "ca",
+    "ttl": "2m",
+    "max_ttl": "10m"
+  },
+  "linux-operator": {
+    "algorithm_signer": "rsa-sha2-256",
+    "allow_user_certificates": true,
+    "allowed_users": "ops-operator",
+    "default_user": "ops-operator",
+    "allowed_extensions": "permit-pty",
+    "default_extensions": { "permit-pty": "" },
+    "key_type": "ca",
+    "ttl": "1m",
+    "max_ttl": "5m"
+  }
+}
