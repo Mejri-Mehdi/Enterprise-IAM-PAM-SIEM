@@ -10,7 +10,6 @@
 [![Keycloak](https://img.shields.io/badge/Keycloak_OIDC-24.0.5-4D4D4D?style=for-the-badge&logo=keycloak&logoColor=white)](#phase-4--oidc-federation-sso--mfa-keycloak)
 [![HashiCorp Vault](https://img.shields.io/badge/HashiCorp_Vault-v2.2.2_PAM-000000?style=for-the-badge&logo=vault&logoColor=white)](#phase-5--privileged-access-management-hashicorp-vault)
 [![Wazuh SIEM](https://img.shields.io/badge/Wazuh_SIEM-4.11.2_(5_Agents)-0055FF?style=for-the-badge)](#phase-6--centralized-siem--log-correlation-wazuh)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
 
 <br/>
 
@@ -159,8 +158,7 @@ Connected an authoritative HR feed ([`users-sample.csv`](configs/midpoint/users-
   <br/><sub><i>LiveSync audit notification for Joiner <code>mehdi.mejri</code> (<code>E006</code>) showing <code>Value: (protected string)</code> and <code>channels-3#liveSync</code></i></sub>
 </div>
 
-<details>
-<summary><strong>Click to expand Attribute Mapping Matrix (HR CSV → MidPoint → Active Directory)</strong></summary>
+### Attribute Mapping Matrix (`HR CSV → MidPoint → Active Directory`)
 
 | HR CSV Column | MidPoint Focus Attribute | Active Directory Attribute | Notes / Governance Control |
 | :--- | :--- | :--- | :--- |
@@ -171,8 +169,6 @@ Connected an authoritative HR feed ([`users-sample.csv`](configs/midpoint/users-
 | `jobTitle` | `title` | `title` | Updated live on Mover events |
 | `status` | `activation/administrativeStatus` + `description` | `userAccountControl` (`512` / `514`) | `inactive` flags 90-day leaver review & strips groups |
 | *(auto-generated)* | `credentials/password` | `unicodePwd` (over LDAPS `:636`) | `<generate/>` (14-char policy) → `<asIs/>` `ProtectedStringType` |
-
-</details>
 
 ---
 
@@ -203,8 +199,7 @@ Assessed `dc01.banking.tn` with **PingCastle** before and after systematic GPO/A
   <br/><sub><i>Advanced Audit Policy live telemetry on <code>DC01</code>: Logon (<code>4624</code>), Special Logon (<code>4672</code>), Group Membership (<code>4627</code>), and Directory Service Changes (<code>5136</code>)</i></sub>
 </div>
 
-<details>
-<summary><strong>Click to expand Rule-by-Rule PingCastle Remediation Table</strong></summary>
+### Rule-by-Rule PingCastle Remediation Summary
 
 | PingCastle `RiskId` | Pts | Status | Remediation Applied |
 | :--- | :---: | :---: | :--- |
@@ -223,8 +218,6 @@ Assessed `dc01.banking.tn` with **PingCastle** before and after systematic GPO/A
 | `A-LAPS-Not-Installed` | 15 | *Lab limit* | Tracked in [Risk Register R-02](docs/ARCHITECTURE_AND_RISK_REGISTER.md#3-residual-risk-register--production-roadmap) (Windows LAPS recommended for production) |
 | `S-AesNotEnabled` | 10 | *Residual* | AES-128/256 (`24`) applied to computers/SPNs; 1 residual system object tracked in [R-03](docs/ARCHITECTURE_AND_RISK_REGISTER.md#3-residual-risk-register--production-roadmap) |
 | `A-NotEnoughDC` | 5 | *Lab limit* | Single-DC lab topology; tracked in [R-01](docs/ARCHITECTURE_AND_RISK_REGISTER.md#3-residual-risk-register--production-roadmap) |
-
-</details>
 
 ---
 
@@ -334,8 +327,7 @@ Unified security logs from both Windows and Linux tiers inside a single **`wazuh
   <br/><sub><i>Wazuh Discover query <code>data.win.system.eventID:4624</code> showing live Windows Security EventChannel telemetry (88 hits) from <code>DC01</code></i></sub>
 </div>
 
-<details>
-<summary><strong>Click to expand Custom IAM/PAM Wazuh Detection Rules (<code>100100–100120</code>)</strong></summary>
+### Custom IAM/PAM Wazuh Detection Rules (`100100–100120`)
 
 | Rule ID | Severity | Log Source | Trigger Condition & Purpose |
 | :---: | :---: | :--- | :--- |
@@ -346,8 +338,6 @@ Unified security logs from both Windows and Linux tiers inside a single **`wazuh
 | **`100105`** | `12` (High) | `VAULT` (`audit.log` JSON) | Break-glass recovery activity (`generate-root`) |
 | **`100110`** | `5` (Low) | `MIDPOINT` (`notifications.txt`) | Automated JML lifecycle event (`User creation notification`, `liveSync`, `Add/Modify User`) |
 | **`100120`** | `6` (Low) | `KEYCLOAK` (auth logs) | SSO auth failure or disabled leaver attempt (`LOGIN_ERROR`, `USER_DISABLED`) |
-
-</details>
 
 ---
 
@@ -410,7 +400,6 @@ Enterprise-IAM-PAM-SIEM/
 ├── scripts/
 │   └── verify-o12-security-suite.sh         # Reproducible verification tests (SSH JIT, AD, SoD, AppRole)
 ├── .gitignore                               # Excludes reports (*.pdf/*.docx), keys, certs & tokens
-├── LICENSE                                  # MIT License
 └── README.md
 ```
 
